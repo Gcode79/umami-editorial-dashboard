@@ -1,0 +1,25 @@
+{
+  "dependencies": {
+    "@types/express": "^5.0.6",
+    "express": "^5.3.0",
+    "vite": "^8.3.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.14.0",
+    "typescript": "^7.0.2"
+  },
+  "name": "umami-editorial-dashboard",
+  "private": true,
+  "scripts": {
+    "build": "vite build",
+    "dev": "node server.ts",
+    "lint": "tsc --noEmit",
+    "prebuild": "[ -d node_modules/.bin ] || bun install || npm install",
+    "predev": "[ -d node_modules/.bin ] || bun install || npm install",
+    "prelint": "[ -d node_modules/.bin ] || bun install || npm install",
+    "preview": "vite preview",
+    "start": "NODE_ENV=production node server.ts"
+  },
+  "type": "module",
+  "version": "0.0.0"
+}
