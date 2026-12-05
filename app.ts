@@ -114,6 +114,13 @@ async function resolveUpstreamToken(req: Request): Promise<{ token: string; mode
     }
   }
 
+  // Fail closed (security remediation 2026-12-03): shared-credential
+  // fallbacks hand every reachable visitor the server's Umami access.
+  // They run only under an explicit intentional-public opt-in.
+  if ((process.env.UMAMI_ALLOW_SHARED_FALLBACK || '').trim() !== 'true') {
+    return null;
+  }
+
   const staticToken = (process.env.UMAMI_API_TOKEN || '').trim();
   if (staticToken) {
     return { token: staticToken, mode: 'env', username: 'Server API Token' };
